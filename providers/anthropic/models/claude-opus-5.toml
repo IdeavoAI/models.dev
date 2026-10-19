@@ -15,6 +15,7 @@
 # Per-API reasoning: on [api.chat-completions], the OpenAI SDK compatibility layer ignores reasoning_effort, rejects thinking.type = "adaptive" (400), and converts "enabled" to adaptive with budget_tokens ignored on models that reject "enabled" natively; thinking.type = "disabled" turns thinking off (https://platform.claude.com/docs/en/cli-sdks-libraries/libraries/openai-sdk, accessed 2026-12-28). Live 2026-12-28 on POST /v1/chat/completions: claude-haiku-5-5 ignored reasoning_effort = "bogus" and output_config.effort = "bogus" (both 200) and rejected thinking.type = "adaptive" (400); thinking.type = "disabled" returned 200 on claude-opus-5.
 schema = 2
 base_model = "anthropic/claude-opus-5"
+status = "deprecated"
 
 [capabilities]
 tools = { supported = true, choice = ["auto", "none", "required", "tool"] }
