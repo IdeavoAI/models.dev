@@ -1,7 +1,7 @@
 schema = 2
-base_model = "zhipuai/glm-5.3-flash"
-name = "GLM 5.3 Flash"
-description = "GLM model for efficient coding and long-horizon agent tasks"
+base_model = "minimax/MiniMax-M3.1-Flash"
+name = "MiniMax M3.1 Flash"
+description = "Fast MiniMax model for efficient coding and agent loops"
 
 [modalities]
 input = ["text", "image/jpeg", "image/png"]
@@ -11,8 +11,7 @@ output = ["text"]
 tools = { supported = true, choice = ["auto"] }
 reasoning = { supported = true, effort = ["low", "high", "max"] }
 cache = { implicit = true }
-structured_output = true
-system_updates = true
+structured_output = false
 
 [limit]
 context = 200_000
@@ -20,7 +19,7 @@ output = 32_000
 
 [cost.text.input]
 price = 0.15
-cache = { read = 0.03 }
+cache = { read = 0.015 }
 
 [cost.text.output]
-price = 0.5
+price = 0.6
