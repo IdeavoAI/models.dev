@@ -48,6 +48,9 @@ jobs:
               rebase_status=$?
               set -e
             else
+              echo "::error::Could not apply $(git log -1 --format='%h %s' REBASE_HEAD 2>/dev/null || echo 'unknown commit')"
+              echo "Unresolved files:"
+              echo "${conflicts:-$(git status --porcelain)}"
               git rebase --abort
               echo "status=conflict" >> $GITHUB_OUTPUT
               exit 0
