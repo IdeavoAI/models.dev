@@ -17,6 +17,7 @@
 #   `custom` is a JSON client tool; a regex `format` is ignored and the call comes back with a JSON `input`.
 schema = 2
 base_model = "meta/muse-spark-1.1"
+status = "deprecated"
 
 [capabilities]
 tools = { supported = true, choice = ["auto"] }
