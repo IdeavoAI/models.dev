@@ -27,6 +27,7 @@
 #   ("24h" returned 200 and "99h" returned 400 on both /v1/responses and /v1/chat/completions).
 schema = 2
 base_model = "meta/muse-ember-1.0"
+status = "deprecated"
 
 [capabilities]
 tools = { supported = true, choice = ["auto"] }
